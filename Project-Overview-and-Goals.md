@@ -1,48 +1,35 @@
-# Project Overview
+# Project Overview and Goals
 
-This project is a terminal based text adventure game written in Python 3. The player explores connected rooms, collects items, and solves puzzles using typed commands.
+## Project Overview
 
-The game loads its world data from a JSON file and uses object oriented design to manage rooms, items, and game state.
+The goal of this project is to build a working text adventure game using clean code structure.
 
-Theme: TBD
-Setting: TBD
-Story summary: TBD
+The player will:
+
+* Move between rooms  
+* Collect items  
+* Use items to solve puzzles  
+* Reach a clear win condition  
+
+This project focuses on logic and structure rather than graphics.
 
 ## Who Benefits
 
-* This project is designed for:
-* Students learning object oriented design
-* Developers practicing parser logic
-* Anyone interested in classic text based games
+* Students learning object oriented programming  
+* Developers practicing command parsing  
+* Anyone interested in classic text adventure games  
 
 ## Primary Goals
 
-* Build a working two word command parser
-* Load all rooms and items from JSON
-* Use clean object oriented design
-* Create a clear win condition
-* Keep the engine modular and expandable
+* Build a working two word parser  
+* Load all game data from JSON  
+* Use clean object oriented design  
+* Create at least one puzzle  
+* Create a clear win condition  
 
 ## Secondary Goals
 
-* Improve parser flexibility
-* Add additional puzzles
-* Add ASCII art
-* Improve error handling
-
-## Requirements and Scope
-### Core Requirements
-
-* Python 3.7 or later
-* Terminal based interaction
-* Two word command support
-* JSON based game data
-* At least one puzzle
-* Clear win condition
-
-## Out of Scope for MVP
-
-* Advanced natural language parsing
-* Graphics
-* Multiplayer
-* Web interface
+* Improve parser flexibility  
+* Add more puzzles  
+* Add ASCII art  
+* Improve error messages  
