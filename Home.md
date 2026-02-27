@@ -1,182 +1,121 @@
-OSU Text Adventure Solo Project
+# OSU Text Adventure Solo Project
 
-This wiki explains the design, architecture, and development progress of The Dark Forest, a text based adventure game built in Python.
+This wiki explains the design, structure, and progress of my text based adventure game built in Python.
 
-The project focuses on clean architecture, scalable world design, and structured expansion across multiple sprints.
 
-Project Summary
+# Project Summary
 
 The Dark Forest is a Python 3 text adventure game.
 
-The player wakes up alone in a dark forest and must explore connected rooms, gather resources, and eventually reach a win condition.
+* The player wakes up alone in a dark forest with no memory of how they arrived.
+* The player explores connected rooms using typed commands.
+* The player gathers basic resources and stores them in an inventory.
+* The world starts small and expands as the player unlocks new areas.
+* The game is designed to stay simple at first and grow over time.
 
-The game uses:
+All rooms and world data are loaded from a JSON file.
 
-A simple two word command parser
+The code uses object oriented design to keep the engine clean and expandable.
 
-A JSON file as the single source of world data
 
-Object oriented design for game systems
+# Design and Research
 
-A coordinate based world layout
+## Game Theme
 
-A scalable movement and map system
+* Theme: Dark survival exploration
+* Setting: A dangerous forest with blocked paths and hidden routes
+* Main objective: Explore the forest and unlock new areas by crafting or finding key items
+* Win condition: Reach the end location and trigger a signal for help
 
-The goal is to build a small but complete vertical slice first, then expand safely without major refactoring.
+## Research Summary
 
-Theme
+I reviewed examples of classic text adventure games and focused on how they organize rooms, exits, and commands.
 
-Dark survival atmosphere
+I also researched how to implement a simple parser in Python and how to load structured room data from a JSON file.
 
-Minimalist design
+* Sources: Class materials and general Python documentation
 
-Simple ASCII style visuals
+## Design Decisions
 
-Clean structured interface
+* Use a simple two word parser so commands stay predictable and easy to test
+* Store all room data in JSON so the world can be expanded without changing code
+* Use object oriented design so systems like movement, inventory, map, and puzzles can be added later
+* Keep early gameplay focused on exploration and basic resource gathering
+* Design blocked areas that require items later so progression is clear
 
-Setting
 
-The player begins in a forest clearing surrounded by dangerous terrain.
+# System Design
 
-Example locations:
+## Core Systems
 
-Forest Clearing
+### Parser
 
-Rushing River
+* Splits user input into action and target
+* Routes commands like go, look, gather, and inventory
 
-Mountain Pass
+### World and Rooms
 
-Each room has:
+* Rooms are loaded from game.json
+* Each room includes id, name, description, exits, and optional requirements
 
-Coordinates
+### Player and Inventory
 
-Exits
+* Inventory is stored on the Player object
+* Tracks resources and items as simple counts
 
-A description
+### Movement
 
-Optional entry requirements
+* Uses room exits to determine valid movement
+* Updates current room state when movement is valid
 
-Some areas may be blocked until the player has specific items.
+### Map
 
-Story Summary
+* Tracks discovered rooms
+* Uses coordinates to display a simple 2D map overlay
+* Supports blocked areas that will require items later
 
-The player wakes up in a dark forest with no memory of how they arrived.
 
-By exploring the environment and gathering resources, the player uncovers paths deeper into the forest.
+# Developer Setup and Conventions
 
-The long term goal is to reach a significant location and trigger a win condition.
+## Setup
 
-Architecture Overview
+* Create and activate a virtual environment
+* Install dependencies
+* Run the game from the main entry point
 
-The project is organized into three main parts:
+## Conventions
 
-Engine
+* Keep engine logic separate from UI
+* Keep JSON as the single source of truth for room data
+* Add small unit tests for core features as they are implemented
 
-Data
 
-UI
+# Testing Plan
 
-Engine
+Unit tests will cover:
 
-Handles:
+* Parser behavior for valid and invalid commands
+* Movement between rooms using JSON exits
+* Inventory updates for gather and item pickup
+* Blocked room checks when requirements are added
 
-GameState
 
-Player state
+# Development Progress
 
-Movement logic
+## Completed
 
-Parser logic
-
-Data
-
-All rooms are stored in game.json
-
-JSON is the single source of truth for world structure
-
-Each room includes:
-
-id
-
-name
-
-description
-
-exits
-
-x coordinate
-
-y coordinate
-
-optional locked or required item fields
-
-UI
-
-Handles:
-
-Terminal or pygame rendering
-
-Input handling
-
-Text log display
-
-Core Systems
-Parser
-
-Reads simple two word commands
-
-Splits input into verb and noun
-
-Routes commands to handler functions
-
-Displays error message for invalid commands
-
-Movement
-
-Reads exits from JSON
-
-Validates direction
-
-Updates player x and y coordinates
-
-Prevents invalid movement
-
-Inventory
-
-Stored inside Player class
-
-Tracks gathered resources
-
-Supports future crafting expansion
-
-Map System
-
-Uses coordinate based layout
-
-Centers on player position
-
-Shows connected rooms
-
-Can support blocked rooms
-
-Sprint 3 Focus
-
-Sprint 3 establishes the core world architecture.
-
-Goals:
-
-Develop three connected rooms
-
-Finalize JSON structure
-
-Implement coordinate tracking
-
-Refactor movement logic
-
-Improve map rendering
-
-Support blocked rooms
-
-Keep all systems scalable
-
-This sprint builds the structural foundation for future combat, puzzles, and loot systems.
+* Project repository created and organized
+* One page design proposal completed
+* Two word parser implemented
+* JSON loading implemented
+* Basic movement and room navigation implemented
+* Basic inventory structure implemented
+* Initial pygame UI foundation implemented
+* Map overlay foundation started
+
+## In Progress
+
+* Improve the 2D map so it reflects direction and room connections clearly
+* Add item markers on the map for important locations
+* Expand inventory so items can be picked up from rooms
+* Add one locked area example that requires an item
