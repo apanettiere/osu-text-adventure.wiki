@@ -7,7 +7,6 @@
 * Main objective: Explore connected rooms and unlock deeper areas of the forest
 * Win condition: Reach a final location and trigger a signal for rescue
 
----
 
 ## Research Summary
 
@@ -26,7 +25,6 @@ I researched how to implement a simple two word parser in Python and how to load
 
 * Sources: Class materials and Python documentation
 
----
 
 ## Design Decisions
 
