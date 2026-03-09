@@ -2,53 +2,52 @@
 
 ## Testing Strategy
 
-* Manual testing during development
-* Unit tests for parser behavior
-* Unit tests for movement logic
-* Unit tests for inventory updates
-* Test blocked room conditions
-* Test win condition trigger
-* Test invalid command handling
-
-Since this is a solo project, testing is performed before merging any changes into the main branch.
-
-All new features are manually tested first, then covered with basic unit tests when appropriate.
-
+- Unit tests cover all core engine behavior using pytest
+- Manual testing is done first when building a new feature
+- Unit tests are written before merging any changes into main
+- Since this is a solo project, all testing is performed by the developer
 
 ## What Is Tested
 
 ### Parser
-
-* Valid two word commands
-* Invalid commands
-* Missing arguments
-* Unsupported verbs
+- Valid two word commands
+- Single letter shortcuts
+- Two word targets like climbing gear and old map
+- Natural language phrases like pick up the raft and look at the stump
+- Empty input and whitespace only input
+- Case insensitive input
 
 ### Movement
+- Each direction step changes the correct coordinate
+- Wall clamping stops the player at room boundaries
+- Room transition triggers only when the player reaches the correct wall
+- Blocked rooms are discovered but not entered without the required item
+- Blocked room message names the required item
+- Entry spawn position is correct for each direction of travel
+- Invalid directions return a cannot go message
 
-* Valid directional movement
-* Invalid directions
-* Movement into blocked rooms
-* Coordinate updates after movement
+### Rooms
+- Room dimensions match the JSON definition
+- Feature positions are within room bounds
+- Feature labels match expected values
+- Exits connect to the correct room ids
+- Item requirements match expected items per room
 
-### Inventory
+### Inventory and Loot
+- Player inventory starts at zero for all items
+- Visible loot appears correctly
+- Hidden loot does not appear before examining the matching feature
+- Examining the correct feature reveals the hidden loot
+- Gather adds resources when the room supports it
+- Gather returns a cannot message when the room does not support it
 
-* Adding items to inventory
-* Preventing duplicate pickups
-* Displaying inventory contents correctly
-
-### Map System
-
-* Correct player position rendering
-* Correct discovered room tracking
-* Proper handling of blocked rooms
-
-### Win Condition
-
-* Trigger activates only when requirements are met
-* Game loop exits correctly
-
+### Save and Load
+- Full snapshot roundtrip preserves inventory, room, position, and visited tiles
+- Loot visibility is preserved correctly after restore
 
 ## How to Run Tests
+```bash
+python -m pytest tests/ -v
+```
 
-Run tests using:
+All tests pass as of the Alpha release.
