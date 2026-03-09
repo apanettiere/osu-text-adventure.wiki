@@ -2,120 +2,93 @@
 
 This wiki explains the design, structure, and progress of my text based adventure game built in Python.
 
+---
 
 # Project Summary
 
-The Dark Forest is a Python 3 text adventure game.
+The Dark Forest is a Python 3 text adventure game with a Pygame graphical interface.
 
-* The player wakes up alone in a dark forest with no memory of how they arrived.
-* The player explores connected rooms using typed commands.
-* The player gathers basic resources and stores them in an inventory.
-* The world starts small and expands as the player unlocks new areas.
-* The game is designed to stay simple at first and grow over time.
+- The player wakes up alone in a dark forest clearing with no memory of how they arrived.
+- The player explores six connected rooms using typed commands or arrow keys.
+- The player collects items and uses them to unlock blocked areas and progress toward the lighthouse.
+- All room data, items, exits, features, and requirements are loaded from a single JSON file.
+- The code uses object oriented design with separate Room, Player, and GameState classes.
+- The project includes a full suite of automated tests using pytest.
 
-All rooms and world data are loaded from a JSON file.
+The goal is to reach the lighthouse on the cliff by collecting the machete, lantern, and climbing gear.
 
-The code uses object oriented design to keep the engine clean and expandable.
-
+---
 
 # Design and Research
 
 ## Game Theme
 
-* Theme: Dark survival exploration
-* Setting: A dangerous forest with blocked paths and hidden routes
-* Main objective: Explore the forest and unlock new areas by crafting or finding key items
-* Win condition: Reach the end location and trigger a signal for help
+- Theme: Dark survival exploration
+- Setting: A dangerous forest with blocked paths and hidden routes
+- Main objective: Collect required items and reach the lighthouse on the mountain pass
+- Win condition: Reach the mountain pass with climbing gear and examine the lighthouse
 
 ## Research Summary
 
 I reviewed examples of classic text adventure games and focused on how they organize rooms, exits, and commands.
+I also researched tile based movement in Pygame, JSON driven world design, and command parsing in Python.
 
-I also researched how to implement a simple parser in Python and how to load structured room data from a JSON file.
-
-* Sources: Class materials and general Python documentation
+- Sources: Class materials and Python and Pygame documentation
 
 ## Design Decisions
 
-* Use a simple two word parser so commands stay predictable and easy to test
-* Store all room data in JSON so the world can be expanded without changing code
-* Use object oriented design so systems like movement, inventory, map, and puzzles can be added later
-* Keep early gameplay focused on exploration and basic resource gathering
-* Design blocked areas that require items later so progression is clear
+- Use a two word parser so commands stay predictable and easy to test
+- Store all room data in JSON so the world can be changed without touching code
+- Use object oriented design so movement, inventory, map, and puzzle systems stay independent
+- Keep Pygame UI code separate from engine logic so they can be tested and changed independently
+- Use item gating to make progression clear and give each room a purpose
+- Support both typed commands and arrow keys so the game is accessible to different play styles
+- Use hidden loot that is only revealed after the player examines the right feature
 
+---
 
 # System Design
 
 ## Core Systems
 
 ### Parser
-
-* Splits user input into action and target
-* Routes commands like go, look, gather, and inventory
+- Splits user input into a verb and a target
+- Handles single letter shortcuts: n, s, e, w, l, i, g, q
+- Handles two word targets like climbing gear and old map
+- Handles natural language phrases like pick up the raft and look at the stump
+- Located in `src/engine/parser.py`
 
 ### World and Rooms
-
-* Rooms are loaded from game.json
-* Each room includes id, name, description, exits, and optional requirements
+- Rooms are loaded from `data/game.json`
+- Each room includes id, name, description, exits, requirements, loot, features, and dimensions
+- Hidden loot is only revealed after the player examines the matching feature
+- Conditional descriptions change based on what the player is currently carrying
+- Located in `src/engine/loader.py` and `src/engine/models.py`
 
 ### Player and Inventory
-
-* Inventory is stored on the Player object
-* Tracks resources and items as simple counts
+- Inventory is stored on the Player object as a dictionary of item counts
+- Tracks resources (wood, stone, food) and key items (machete, lantern, raft, climbing gear)
+- Carry weight is calculated from item weights defined in the JSON
+- Located in `src/engine/models.py`
 
 ### Movement
-
-* Uses room exits to determine valid movement
-* Updates current room state when movement is valid
+- Walkable rooms have a width and height defined in the JSON
+- The player moves one tile per step using arrow keys or direction commands
+- A room transition only happens when the player reaches the correct wall and an exit exists
+- Blocked rooms are discovered but not entered until the required item is in inventory
+- Entry spawn position is calculated from the direction traveled so the player always appears at the correct wall
+- Located in `src/engine/game_state.py`
 
 ### Map
+- Tracks which rooms have been discovered and which tiles have been walked on
+- Fog of war reveals tiles permanently as the player moves through them
+- Press M to open or close the full screen map
+- The map is interactive and accepts typed commands while open
+- Located in `src/pygame_main.py`
 
-* Tracks discovered rooms
-* Uses coordinates to display a simple 2D map overlay
-* Supports blocked areas that will require items later
-
+---
 
 # Developer Setup and Conventions
 
 ## Setup
-
-* Create and activate a virtual environment
-* Install dependencies
-* Run the game from the main entry point
-
-## Conventions
-
-* Keep engine logic separate from UI
-* Keep JSON as the single source of truth for room data
-* Add small unit tests for core features as they are implemented
-
-
-# Testing Plan
-
-Unit tests will cover:
-
-* Parser behavior for valid and invalid commands
-* Movement between rooms using JSON exits
-* Inventory updates for gather and item pickup
-* Blocked room checks when requirements are added
-
-
-# Development Progress
-
-## Completed
-
-* Project repository created and organized
-* One page design proposal completed
-* Two word parser implemented
-* JSON loading implemented
-* Basic movement and room navigation implemented
-* Basic inventory structure implemented
-* Initial pygame UI foundation implemented
-* Map overlay foundation started
-
-## In Progress
-
-* Improve the 2D map so it reflects direction and room connections clearly
-* Add item markers on the map for important locations
-* Expand inventory so items can be picked up from rooms
-* Add one locked area example that requires an item
+```bash
