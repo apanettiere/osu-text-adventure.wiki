@@ -16,13 +16,13 @@ tests/                  # All pytest test files
 
 ## Room Layout
 ```
-                [thick_forest]
-                      |
-[cave_entrance] -- [clearing] -- [mountain_pass]
-                      |
-                 [riverbank]
-                      |
-                 [far_shore]
+                  [thick_forest]
+                        |
+[mountain_pass] -- [clearing] -- [cave_entrance]
+                        |
+                   [riverbank]
+                        |
+                   [far_shore]
 ```
 
 ## System Flow
