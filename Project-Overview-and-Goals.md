@@ -6,41 +6,38 @@ The goal of this project is to build a working text adventure game using clean c
 
 The player will:
 
-* Move between connected rooms
-* Collect resources and items
-* Use items to unlock new areas
-* Explore progressively deeper parts of the world
-* Reach a clear win condition
+- Wake up alone in a forest clearing with no memory of how they arrived
+- Move tile by tile through connected rooms using typed commands or arrow keys
+- Collect items like a machete, lantern, raft, and climbing gear
+- Use those items to unlock blocked areas and progress through the world
+- Reach the lighthouse on the mountain pass to trigger a signal for rescue
 
 This project focuses on logic, structure, and system design rather than graphics.
 
-
 ## Who Benefits
 
-* Students learning object oriented programming
-* Developers practicing command parsing
-* Developers practicing JSON based data loading
-* Anyone interested in classic text adventure games
-* Anyone studying clean engine and data separation
-
----
+- Students learning object oriented programming in Python
+- Developers practicing command parsing and natural language input
+- Developers practicing JSON based data loading and engine/data separation
+- Anyone interested in classic text adventure game design
+- Anyone studying clean architecture for small game projects
 
 ## Primary Goals
 
-* Build a working two word parser
-* Load all game data from JSON
-* Separate engine logic from world data
-* Use clean object oriented design
-* Implement coordinate based movement
-* Create at least one blocked area example
-* Create a clear win condition
-
+- Build a working two word parser with shortcuts and natural language support
+- Load all room data, items, features, and requirements from a single JSON file
+- Separate engine logic from world data and UI code
+- Use clean object oriented design with Room, Player, and GameState classes
+- Implement tile based movement with room transitions and item gates
+- Build a fog of war map that reveals as the player explores
+- Implement save and load so game state persists between sessions
+- Write automated tests covering parser, movement, rooms, loot, and save state
+- Create a clear win condition at the lighthouse
 
 ## Secondary Goals
 
-* Improve parser flexibility
-* Expand the inventory system
-* Add more puzzles
-* Add ASCII art elements
-* Improve error messages
-* Expand map rendering
+- Improve parser flexibility for more natural input variations
+- Add crafting recipes using gathered resources
+- Add sound effects
+- Expand the world with additional rooms and branching paths
+- Add a branching ending based on choices made during the game
