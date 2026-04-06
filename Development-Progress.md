@@ -1,7 +1,3 @@
-Here is the exact same format with the updates:
-
----
-
 # Development Progress
 ## Milestone 1 - Project Setup
 * Repository created and organized
@@ -25,24 +21,24 @@ Here is the exact same format with the updates:
 * Full screen fog of war map screen (press M)
 * Main menu with New Game, Continue, Reset Save, and How to Play
 * Six room world with working item gates
-* Win condition trigger at the lighthouse
+* Win condition at the lighthouse
 * Status: Complete
 ## Current Focus (Sprint 1)
-* Completing the win condition end game sequence and win screen
-* Fixing the use command for the lantern, raft, and climbing gear
-* Finalizing map and room designs across all six rooms
-* Adding hidden loot behind examine interactions in multiple rooms
-* Building the crafting system with a craft command and JSON-defined recipes
+* Complete win condition end screen
+* Fix use command for lantern, raft, and climbing gear
+* Polish all six rooms and room descriptions
+* Add hidden loot behind examine interactions
+* Build crafting system with craft command and recipes in JSON
 ## Backlog (Sprint 2)
 * Build combat system with attack and flee options and a health bar
-* Connect food to health so players can eat food to restore health during combat
-* Add difficulty levels with easy, normal, and hard modes on the main menu
+* Connect food to health so players can eat food to restore health
+* Add easy, normal, and hard difficulty modes to the main menu
 * Add ASCII art for combat screens
-* Refactor game_state.py into smaller modules for movement, combat, and commands
-* Update wiki, user guide, and status report for the Final Archive
-* Final test pass to cover all Sprint 2 systems
+* Refactor game_state.py into smaller modules
+* Update wiki, user guide, and status report for Final Archive
+* Final test pass for all Sprint 2 systems
 ## Long Term Backlog
 * Add sound effects
 * Add branching endings
-* Expand the world with additional rooms
+* Expand the world with more rooms
 * Improve error handling for unexpected input
