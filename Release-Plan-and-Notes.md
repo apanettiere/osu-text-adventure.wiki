@@ -3,7 +3,7 @@
 ## Alpha Release
 
 **What is new:**
-- Full six room world with working item gates
+- Full fourteen area world with working item gates
 - Tile based movement with wall clamping, room transitions, and entry spawn logic
 - Fog of war map screen opened and closed with M key
 - Save and load via F5 or typing save
@@ -16,7 +16,7 @@
 ```bash
 git clone https://github.com/apanettiere/osu-text-adventure.git
 cd osu-text-adventure
-pip install pygame
+pip install -r requirements.txt
 cd src
 python pygame_main.py
 ```
@@ -44,18 +44,18 @@ python pygame_main.py
 - Torch works as an alternative light source for the cave entrance
 - Raft can be crafted from 4 wood and 1 stone as an alternative to finding it in the cabin
 - Hidden loot added behind examine interactions in multiple rooms beyond the clearing
-- All six rooms polished with clear descriptions, correct exits, and working item gates
+- All fourteen rooms polished with clear descriptions, correct exits, and working item gates
 - Eat command consumes food and restores 5 HP
 - Status command shows location, health, carry weight, and rooms explored
 - Save command works from the text input in addition to F5
 - Updated help text mentions all new commands
-- 33 new tests added for a total of 271 passing
+- 33 new tests added for a total of 349 passing
 
 **How to try it:**
 ```bash
 git clone https://github.com/apanettiere/osu-text-adventure.git
 cd osu-text-adventure
-pip install pygame
+pip install -r requirements.txt
 cd src
 python pygame_main.py
 ```
@@ -87,3 +87,42 @@ python pygame_main.py
 - Refactor game_state.py into smaller modules
 - Finalize river and ocean player movement
 - ASCII art for combat screens and key moments
+
+## Sprint 2 Release (Final)
+
+**What is new:**
+- Combat system with three enemy encounters: a boar in the thick forest, a wolf at the riverbank, and a gaunt man in the lighthouse
+- Attack, eat, and flee options in a fight, with a better weapon doing more damage
+- Food connected to health, with healing during and between fights and a short eat cooldown in combat
+- Health that carries across saves, plus a defeat screen when health reaches zero
+- Easy, normal, and hard difficulty modes that change health, enemy damage, and gather amounts
+- Water travel by raft across the river, the lake, and the open sea, with faster movement on water
+- Optional buried-treasure side quest with a shovel and a signal flare
+- Refactored game_state.py into smaller modules for movement, commands, combat, and save
+- Combat UI polish, a persistent HP bar, and encounter hints
+- Two bug fixes from testing: the buried signal flare can now be picked up, and the raft-only water route to the lighthouse now works
+- Test suite grown to 349 passing, plus a scripted playthrough, with engine coverage at 76%
+- Final archive documents added in the docs folder
+
+**How to try it:**
+```bash
+git clone https://github.com/apanettiere/osu-text-adventure.git
+cd osu-text-adventure
+pip install -r requirements.txt
+cd src
+python pygame_main.py
+```
+
+**Demo path:**
+1. In the clearing, take the note and machete
+2. Gather wood and stone, then craft a weapon like a spear or an axe
+3. Go north into the thick forest, where a boar may attack
+4. Enter the cabin and take the lantern, raft, and climbing gear
+5. Go back south to the clearing, then west to the mountain pass
+6. Enter the lighthouse, climb the spiral stairs, and light the signal to win
+7. Optional: from the riverbank, enter the shed for a shovel, then raft west to the open waters and dig at the X
+
+**Known issues:**
+- There are no combine recipes defined yet, so the combine command has nothing to make
+- The Pygame UI is checked by hand rather than by unit tests
+- Map feature labels can overlap in smaller rooms at some zoom levels

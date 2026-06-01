@@ -4,33 +4,50 @@
 ```
 src/
   pygame_main.py        # Pygame UI, map renderer, menu, save/load
+  main.py               # text-only version for the terminal
   engine/
-    game_state.py       # Core logic, movement, gathering, crafting, commands
+    game_state.py       # central game object, routes commands and holds state
+    parser.py           # command parsing and alias resolution
+    movement.py         # tile movement, room changes, gates, water, fog
+    commands.py         # actions: look, take, craft, use, eat, status, hints
+    combat.py           # turn-based combat state and rules
+    save.py             # builds and restores a save
     models.py           # Room and Player classes
     loader.py           # JSON loader and room map builder
-    parser.py           # Command parsing and alias resolution
+    constants.py        # map positions, difficulty settings, shared tables
 data/
-  game.json             # All room definitions, items, features, requirements, recipes
+  game.json             # all room definitions, items, requirements, recipes, enemies
 tests/
-  test_parser.py        # Command parsing and alias resolution
-  test_player.py        # Player model and inventory
-  test_gather_schema.py # Gather command and JSON schema
-  test_movement.py      # Intra-room movement, transitions, blocked rooms
-  test_rooms.py         # Room dimensions, features, exits, gather
-  test_items.py         # Items, raft/water rules, loot, crafting
-  test_rendering.py     # Map layer tile ownership, interior vs overworld
-  test_sprint1_features.py  # Eat, status, save, torch light, raft craft
+  manual_playthrough.py # scripted end-to-end playthrough
+  test_parser.py        # command parsing and alias resolution
+  test_player.py        # player model and inventory
+  test_gather_schema.py # gather command and JSON schema
+  test_movement.py      # movement, transitions, blocked rooms
+  test_water_movement.py # raft travel, water steps, pass approaches
+  test_rooms.py         # room dimensions, features, exits, gather
+  test_items.py         # items, raft/water rules, loot, crafting
+  test_crafting.py      # recipe costs and crafting rules
+  test_combat.py        # attacks, damage, eating, fleeing, defeat
+  test_difficulty.py    # health, enemy damage, gather scaling
+  test_rendering.py     # map layer tile ownership, interior vs overworld
+  test_save_state.py    # save and restore
+  test_sprint1_features.py  # eat, status, save, torch light, raft craft
 ```
 
 ## Room Layout
 ```
-                  [thick_forest]
+                  [thick_forest] -- (cabin: lantern, raft, climbing gear)
                         |
-[mountain_pass] -- [clearing] -- [cave_entrance]
-                        |
-                   [riverbank]
-                        |
-                   [far_shore]
+[mountain_pass] -- [clearing] -- [cave_entrance] -- [cave_chamber]
+   |                    |
+[lighthouse]       [riverbank] -- (shed: shovel)
+   |                /    |    \
+[top: win]    [river_run][far_shore][river_lake]
+                   |
+              [open_waters] -- (dig X for signal flare)
+
+Water rooms need the raft. The mountain pass can be reached by climbing
+from the clearing with climbing gear, or by rafting north from river_run.
 ```
 
 ## System Flow
@@ -55,18 +72,41 @@ tests/
 - Located in `src/engine/parser.py`
 
 ### GameState
+- The central game object, built from three mixins for movement, commands, and save
 - Tracks current room id and player tile coordinates
+- Routes each command to the right handler and returns lines of text
+- Sets the difficulty, which scales player health, enemy damage, and gather amounts
+- Arms a combat encounter when the player enters a room that holds an enemy
+- Triggers the win condition when the player lights the signal at the top of the lighthouse
+- Located in `src/engine/game_state.py`
+
+### Movement
 - Handles tile based movement with wall clamping and room transitions
 - Checks item requirements before allowing entry to blocked rooms
-- Handles inventory updates for take, drop, and gather
-- Handles hidden loot revealed by examining features
+- Handles water travel by raft, with faster movement on water
+- Lets the player reach the mountain pass by climbing or by rafting across the bay
+- Tracks visited tiles for fog of war
+- Located in `src/engine/movement.py`
+
+### Commands
+- Handles look, examine, take, drop, use, read, gather, and hint
 - Handles crafting by checking recipes against player inventory
 - Handles the eat command to consume food and restore HP
-- Handles the status command to show location, health, carry weight, and rooms explored
-- Handles the save command from the text input
-- Manages save and load via snapshot
-- Triggers the win condition when the player examines the lighthouse
-- Located in `src/engine/game_state.py`
+- Handles the status command to show difficulty, location, health, carry weight, and rooms explored
+- Handles hidden loot revealed by examining features
+- Located in `src/engine/commands.py`
+
+### Combat
+- Three rooms hold an enemy, defined with health, damage, and a symbol in the JSON
+- The player can attack, eat food to heal, or flee, and a better weapon does more damage
+- Eating in a fight has a short cooldown, and a defeated enemy does not come back
+- If the player reaches zero health the run ends with a defeat screen
+- Located in `src/engine/combat.py`
+
+### Save
+- Builds a snapshot of the player, rooms, and difficulty, and restores it on load
+- A repair step puts key items back if an old save left them missing
+- Located in `src/engine/save.py`
 
 ### Player
 - Stores inventory as a dictionary of item counts
@@ -97,7 +137,7 @@ tests/
 - Current recipes: knife (1 wood + 1 stone), spear (2 wood + 1 stone), axe (2 wood + 2 stone), torch (1 wood + 1 food), raft (4 wood + 1 stone)
 - A crafted torch satisfies the cave light requirement as an alternative to the lantern
 - A crafted raft works the same as the cabin loot raft for crossing water
-- Located in `src/engine/game_state.py`
+- Located in `src/engine/commands.py`
 
 ## JSON Structure
 
@@ -132,11 +172,9 @@ tests/
 ```
 
 ### Recipe Example
+Recipes live under a "recipes" object, keyed by the item they make:
 ```json
-{
-  "name": "torch",
-  "requires": { "wood": 1, "food": 1 },
-  "produces": "torch",
-  "tags": ["light_source"]
+"torch": {
+  "requires": { "wood": 1, "food": 1 }
 }
 ```

@@ -8,7 +8,7 @@ Engine development | Andrew Panettiere
 Pygame UI | Andrew Panettiere
 JSON world design | Andrew Panettiere
 Crafting system design | Andrew Panettiere
-Testing (271 tests) | Andrew Panettiere
+Testing (349 tests) | Andrew Panettiere
 Documentation and wiki | Andrew Panettiere
 Trello board management | Andrew Panettiere
 Scrum master | Andrew Panettiere

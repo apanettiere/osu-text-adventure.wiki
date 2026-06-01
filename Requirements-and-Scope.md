@@ -1,13 +1,13 @@
 # Requirements and Scope
 
 ## Core Requirements
-- Python 3.9 or later with Pygame for the UI
+- Python 3.10 or later with Pygame for the UI
 - Typed commands and arrow key movement both supported
 - Two word parser with shortcuts and natural language phrase support
 - All room data, items, features, requirements, and crafting recipes loaded from a single JSON file
 - Clean separation between engine logic, world data, and Pygame UI
 - Tile based movement with wall clamping and room transitions
-- Six connected rooms with item gated blocked areas
+- Fourteen connected areas with item gated blocked areas
 - Hidden loot revealed only by examining the correct feature
 - Save and load system that persists all game state between sessions
 - Fog of war map that reveals as the player explores
@@ -22,7 +22,7 @@
 ## Completed for Alpha
 - Two word parser with shortcuts, two word targets, and natural language phrases
 - Tile based movement with room transitions, wall clamping, and entry spawn
-- Six room world with item gates
+- Fourteen area world with item gates
 - Hidden loot and conditional descriptions
 - Fog of war map screen
 - Save and load via snapshot
@@ -36,20 +36,20 @@
 - Torch as alternative cave light source
 - Raft craftable as alternative to cabin loot
 - Hidden loot added in multiple rooms beyond the clearing
-- All six rooms polished with clear descriptions and correct exits
+- All fourteen rooms polished with clear descriptions and correct exits
 - Eat, status, and save commands added
 - Help text updated
-- 271 tests passing
+- 349 tests passing
 
-## In Scope for Sprint 2
-- Combat system with attack and flee options and health bars
+## Completed for Sprint 2
+- Combat system with three enemy encounters using attack, eat, and flee options and a health bar
 - Food connected to health so eating restores HP during and between fights
-- Easy, normal, and hard difficulty modes selectable from the main menu
-- Refactor game_state.py into smaller modules
-- Finalize river and ocean player movement
-- ASCII art for combat screens and key moments
-- Tests for all new Sprint 2 features
-- Updated wiki, user guide, and status report for Final Archive
+- Easy, normal, and hard difficulty modes selectable at the start
+- Refactored game_state.py into smaller modules for movement, commands, combat, and save
+- Finalized river and ocean player movement
+- Combat UI polish, a persistent HP bar, encounter hints, and a defeat screen
+- Tests for all new Sprint 2 features, for a total of 349 passing, plus a scripted playthrough
+- Updated wiki, user guide, and status report for the Final Archive
 
 ## Out of Scope
 - Sound effects

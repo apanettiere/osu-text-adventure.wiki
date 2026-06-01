@@ -23,14 +23,14 @@
 * Pygame UI with scrolling text log and command input
 * Full screen fog of war map screen (press M)
 * Main menu with New Game, Continue, Reset Save, and How to Play
-* Six room world with working item gates
+* Fourteen area world with working item gates
 * Win condition at the lighthouse
 * Status: Complete
 
 ## Milestone 4 - Sprint 1
 * Completed win condition with proper ending screen and win message in Pygame
 * Fixed use command for lantern, raft, and climbing gear
-* Polished all six rooms and room descriptions in JSON
+* Polished all fourteen rooms and room descriptions in JSON
 * Added hidden loot behind examine interactions in multiple rooms
 * Built crafting system with craft command and recipes defined in JSON
 * Added five recipes: knife, spear, axe, torch, raft
@@ -40,19 +40,21 @@
 * Added status command to show location, health, carry weight, and rooms explored
 * Added save command to save from the text input (F5 also works)
 * Updated help text to mention all new commands
-* Wrote 33 new tests for a total of 271 passing
+* Wrote 33 new tests for a total of 349 passing
 * Status: Complete
 
-## Current Focus (Sprint 2)
-* Refactor game_state.py into smaller modules for movement, combat, commands, and loot
-* Finalize river player movement so controls and transitions between river rooms feel smooth
-* Finalize ocean player movement so the open waters area feels different from walking on land
-* Build combat system with attack and flee options and a health bar
-* Connect food to health so players can eat food to restore health during and between fights
-* Add easy, normal, and hard difficulty modes to the main menu
-* Add ASCII art for combat screens and key moments
-* Write tests for all new Sprint 2 features
-* Update wiki, user guide, and status report for Final Archive
+## Milestone 5 - Sprint 2 (Complete)
+* Refactored game_state.py into smaller modules for movement, commands, combat, and save
+* Finalized river player movement so controls and transitions between river rooms feel smooth
+* Finalized ocean player movement so the open waters area feels different from walking on land
+* Built the combat system with three enemy encounters using attack, eat, and flee options and a health bar
+* Connected food to health so players can eat food to restore health during and between fights
+* Added easy, normal, and hard difficulty modes selectable at the start
+* Added combat UI polish, a persistent HP bar, encounter hints, and a defeat screen
+* Fixed two bugs found in testing: the buried signal flare can now be picked up, and the raft-only water route to the lighthouse now works
+* Grew the test suite to 349 passing and added a scripted playthrough
+* Wrote the final archive documents and updated the wiki
+* Status: Complete
 
 ## Long Term Backlog
 * Add sound effects

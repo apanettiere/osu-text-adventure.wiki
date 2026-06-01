@@ -1,8 +1,8 @@
 # Developer Setup and Conventions
 
 ## Required Programs
-- Python 3.9 or later
-- pygame (install with pip)
+- Python 3.10 or later
+- pygame-ce (installed from requirements.txt)
 - Git
 - VS Code recommended
 
@@ -10,7 +10,7 @@
 ```bash
 git clone https://github.com/apanettiere/osu-text-adventure.git
 cd osu-text-adventure
-pip install pygame
+pip install -r requirements.txt
 ```
 
 ## How to Run
@@ -28,22 +28,34 @@ python -m pytest tests/ -v
 ```
 src/
   pygame_main.py        # Pygame UI, map, menu, save/load
+  main.py               # text-only version for the terminal
   engine/
-    game_state.py       # Core logic and commands
+    game_state.py       # central game object, routes commands and holds state
+    parser.py           # command parser and alias resolution
+    movement.py         # tile movement, room changes, gates, water, fog
+    commands.py         # actions: look, take, craft, use, eat, status, hints
+    combat.py           # turn-based combat state and rules
+    save.py             # builds and restores a save
     models.py           # Room and Player classes
     loader.py           # JSON loader
-    parser.py           # Command parser
+    constants.py        # map positions, difficulty settings, shared tables
 data/
-  game.json             # All world data, items, and crafting recipes
+  game.json             # all world data, items, recipes, and enemies
 tests/
-  test_parser.py        # Command parsing and alias resolution
-  test_player.py        # Player model and inventory
-  test_gather_schema.py # Gather command and JSON schema
-  test_movement.py      # Intra-room movement, transitions, blocked rooms
-  test_rooms.py         # Room dimensions, features, exits, gather
-  test_items.py         # Items, raft/water rules, loot, crafting
-  test_rendering.py     # Map layer tile ownership, interior vs overworld
-  test_sprint1_features.py  # Eat, status, save, torch light, raft craft
+  manual_playthrough.py # scripted end-to-end playthrough
+  test_parser.py        # command parsing and alias resolution
+  test_player.py        # player model and inventory
+  test_gather_schema.py # gather command and JSON schema
+  test_movement.py      # movement, transitions, blocked rooms
+  test_water_movement.py # raft travel, water steps, pass approaches
+  test_rooms.py         # room dimensions, features, exits, gather
+  test_items.py         # items, raft/water rules, loot, crafting
+  test_crafting.py      # recipe costs and crafting rules
+  test_combat.py        # attacks, damage, eating, fleeing, defeat
+  test_difficulty.py    # health, enemy damage, gather scaling
+  test_rendering.py     # map layer tile ownership, interior vs overworld
+  test_save_state.py    # save and restore
+  test_sprint1_features.py  # eat, status, save, torch light, raft craft
 ```
 
 ## Coding Standards

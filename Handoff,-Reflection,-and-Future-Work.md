@@ -1,10 +1,8 @@
 # Handoff, Reflection, and Future Work
 
 ## Limits of the Current Build
-- River player movement is not finalized. The player can enter river tiles with the raft but the controls and transitions between river rooms do not feel smooth yet
-- Ocean player movement has the same issue. The open waters area is large and movement needs to feel different from walking on land
-- game_state.py is too large and handles too many responsibilities. It needs to be split into smaller modules before combat is added
-- There is no combat system yet. Enemy encounters are planned for Sprint 2
+- There are no combine recipes. The combine command and its parser support are there, but the data file defines none, so the command has nothing to make right now
+- The Pygame UI is not unit tested. It is checked by hand
 - There is no sound
 - There is only one save slot
 - No code review since this is a solo project
@@ -14,23 +12,28 @@
 - Use command works for lantern, raft, and climbing gear
 - Crafting system built with five recipes defined in JSON
 - Hidden loot added behind examine interactions in multiple rooms
-- All six rooms polished with clear descriptions and correct exits
+- All fourteen rooms polished with clear descriptions and correct exits
 - Eat command added to consume food and restore HP
 - Status command added to show location, health, carry weight, and rooms explored
 - Save command added to save from the text input
 - Torch works as an alternative cave light source
 - Raft can be crafted as an alternative to finding it in the cabin
-- 271 tests passing
+- 349 tests passing
 
-## What I Would Do With Two More Weeks
-- Build the combat system with attack and flee options and health bars for both the player and the enemy
-- Connect food to health so eating restores HP during and between fights
-- Add easy, normal, and hard difficulty modes to the main menu
-- Finalize river and ocean player movement
-- Add ASCII art for combat screens and key moments
-- Refactor game_state.py into smaller modules
+## What Was Completed in Sprint 2
+- Built the combat system with three enemy encounters using attack, eat, and flee options and a health bar
+- Connected food to health so eating restores HP during and between fights
+- Added easy, normal, and hard difficulty modes selectable at the start
+- Finalized river and ocean player movement
+- Added combat UI polish, a persistent HP bar, encounter hints, and a defeat screen
+- Refactored game_state.py into smaller modules for movement, commands, combat, and save
+- Fixed two bugs found in testing: the buried signal flare and the raft-only water route
+
+## Future Work
 - Add at least one NPC character
 - Add basic sound effects for movement and item pickup
+- Add combine recipes to use the existing combine command
+- Add render tests for the Pygame UI using a dummy display
 
 ## Lessons Learned
 - Separating the engine from the UI early made testing much easier and saved time later
@@ -46,6 +49,6 @@
 - Crafting recipes are also in `data/game.json` alongside room data
 - The engine in `src/engine/` has no Pygame dependency and can be tested and run independently
 - `game_state.py` is the main entry point for all commands, look at `process_command` first
-- `game_state.py` is planned for a refactor in Sprint 2, it currently handles movement, gathering, crafting, eating, status, and save/load all in one file
-- Run `python -m pytest tests/ -v` before making any changes to confirm all 271 tests pass
-- The test file `test_sprint1_features.py` covers eat, status, save, torch light, and raft crafting
+- The engine was split into modules: `movement.py`, `commands.py`, `combat.py`, and `save.py` are mixed into `game_state.py`, so each system lives in its own file but shares one game state
+- Run `python -m pytest tests/ -v` before making any changes to confirm all 349 tests pass
+- The scripted playthrough in `tests/manual_playthrough.py` plays the whole game and is a good way to confirm nothing broke

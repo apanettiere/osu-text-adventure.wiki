@@ -9,7 +9,8 @@ The player will:
 - Collect items like a machete, lantern, raft, and climbing gear
 - Use those items to unlock blocked areas and progress through the world
 - Gather wood, stone, and food and craft them into useful tools
-- Reach the lighthouse on the mountain pass to trigger a signal for rescue
+- Survive enemy encounters using weapons and food
+- Reach the top of the lighthouse and light the signal to call for rescue
 
 This project focuses on logic, structure, and system design rather than graphics.
 
@@ -35,7 +36,7 @@ This project focuses on logic, structure, and system design rather than graphics
 
 ## Completed Goals
 - Two word parser with shortcuts, two word targets, and natural language phrases
-- Full JSON driven world with six rooms, features, loot, exits, and item gates
+- Full JSON driven world with fourteen rooms, features, loot, exits, and item gates
 - Engine fully separated from Pygame UI
 - Tile based movement with wall clamping, room transitions, and entry spawn
 - Fog of war map screen with interactive input
@@ -45,15 +46,16 @@ This project focuses on logic, structure, and system design rather than graphics
 - Torch and raft alternatives for non linear progression
 - Eat command for food as healing
 - Status command for player state at a glance
-- 271 automated tests passing
+- Combat system with three enemy encounters and a health bar
+- Food connected to health so eating heals during and between fights
+- Easy, normal, and hard difficulty modes
+- Water travel by raft across the river, lake, and open sea
+- Refactor of game_state.py into smaller modules for movement, commands, combat, and save
+- 349 automated tests passing, plus a scripted playthrough
 
-## Secondary Goals
-- Build a combat system with enemy encounters and a health bar
-- Connect food to health so eating restores HP during and between fights
-- Add easy, normal, and hard difficulty modes
-- Add ASCII art for combat screens and key moments
-- Finalize river and ocean player movement
-- Refactor game_state.py into smaller modules
+## Future Goals
 - Add sound effects
+- Add combine recipes to use the existing combine command
 - Expand the world with additional rooms and branching paths
 - Add a branching ending based on choices made during the game
+- Add NPC characters

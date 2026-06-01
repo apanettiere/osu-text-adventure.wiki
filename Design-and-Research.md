@@ -4,7 +4,7 @@
 - Theme: Dark survival exploration
 - Setting: A dangerous forest with blocked paths such as a rushing river and a sheer mountain cliff
 - Main objective: Explore connected rooms and unlock deeper areas by finding the right items
-- Win condition: Reach the lighthouse on the mountain pass and trigger a signal for rescue
+- Win condition: Reach the top of the lighthouse and light the signal to call for rescue
 
 ## Research Summary
 I reviewed examples of classic text adventure games to understand how rooms, movement, and commands are structured.
@@ -55,13 +55,13 @@ I also researched how to implement a two word parser in Python and how to load s
 - help text was updated to mention all new commands
 
 ### Win Condition
-- The examine lighthouse command in the mountain pass triggers the full ending sequence
-- A win screen is displayed in Pygame with a short ending message
+- The player enters the lighthouse, climbs the spiral stairs to the top, and lights the signal to win
+- A win screen is displayed in Pygame with a short SOS rescue ending message
 - The player can quit or return to the main menu from the win screen
 - This was the highest priority fix from the Alpha release
 
-### Sprint 2 Planned Design
-- Combat will use a simple attack and flee loop with health values for both the player and the enemy
-- Food will restore health during and between fights, tying the gathering system to combat survival
-- Difficulty levels will control enemy damage, starting health, and resource availability through a multiplier applied at game startup
-- game_state.py will be split into smaller modules before combat is added so movement and action handling are cleanly separated
+### Sprint 2 Design (Complete)
+- Combat uses a simple attack, eat, and flee loop with health values for both the player and the enemy
+- Food restores health during and between fights, tying the gathering system to combat survival
+- Difficulty levels control enemy damage, starting health, and gather amounts through a multiplier applied at game startup
+- game_state.py was split into smaller modules so movement, commands, combat, and save are cleanly separated
